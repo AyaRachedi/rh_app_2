@@ -3,7 +3,7 @@
         <div class="logo-header" data-background-color="dark">
             <a href="{{ url('/') }}" class="logo">
                 <img src="{{ asset('assets/img/kaiadmin/logo_light.svg') }}"
-                     alt="navbar brand" class="navbar-brand" height="20" />
+                    alt="navbar brand" class="navbar-brand" height="20" />
             </a>
             <div class="nav-toggle">
                 <button class="btn btn-toggle toggle-sidebar">
@@ -39,6 +39,15 @@
                         </ul>
                     </div>
                 </li>
+
+                @if(auth()->user()->isAdmin())
+                <li class="nav-item {{ request()->is('users*') ? 'active' : '' }}">
+                    <a href="{{ route('users.index') }}">
+                        <i class="fas fa-users-cog"></i>
+                        <p>Chargés RH</p>
+                    </a>
+                </li>
+                @endif
 
                 <li class="nav-section">
                     <span class="sidebar-mini-icon">
