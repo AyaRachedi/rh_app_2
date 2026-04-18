@@ -91,3 +91,11 @@
 </div>
 
 @endsection
+
+{{-- Message erreur accès refusé --}}
+@if(session('error'))
+    <div class="alert alert-danger rounded-3">
+        <i class="fas fa-exclamation-triangle me-2"></i>
+        {{ session('error') }}
+    </div>
+@endif

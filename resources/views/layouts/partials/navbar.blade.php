@@ -3,7 +3,7 @@
         <div class="logo-header" data-background-color="dark">
             <a href="{{ url('/') }}" class="logo">
                 <img src="{{ asset('assets/img/kaiadmin/logo_light.svg') }}"
-                     alt="navbar brand" class="navbar-brand" height="20" />
+                    alt="navbar brand" class="navbar-brand" height="20" />
             </a>
             <div class="nav-toggle">
                 <button class="btn btn-toggle toggle-sidebar">
@@ -39,8 +39,8 @@
                 {{-- Notifications --}}
                 <li class="nav-item topbar-icon dropdown hidden-caret">
                     <a class="nav-link dropdown-toggle" href="#"
-                       id="notifDropdown" role="button"
-                       data-bs-toggle="dropdown" aria-expanded="false">
+                        id="notifDropdown" role="button"
+                        data-bs-toggle="dropdown" aria-expanded="false">
                         <i class="fa fa-bell"></i>
                         <span class="notification">4</span>
                     </a>
@@ -72,11 +72,16 @@
                     <a class="dropdown-toggle profile-pic" data-bs-toggle="dropdown" href="#" aria-expanded="false">
                         <div class="avatar-sm">
                             <img src="{{ asset('assets/img/profile.jpg') }}"
-                                 alt="..." class="avatar-img rounded-circle" />
+                                alt="..." class="avatar-img rounded-circle" />
                         </div>
                         <span class="profile-username">
                             <span class="op-7">Hi,</span>
                             <span class="fw-bold">{{ auth()->user()->name ?? 'Admin' }}</span>
+                            @if(auth()->user()->isAdmin())
+                            <span class="badge badge-danger ms-1">Admin</span>
+                            @else
+                            <span class="badge badge-info ms-1">User</span>
+                            @endif
                         </span>
                     </a>
                     <ul class="dropdown-menu dropdown-user animated fadeIn">
@@ -85,7 +90,7 @@
                                 <div class="user-box">
                                     <div class="avatar-lg">
                                         <img src="{{ asset('assets/img/profile.jpg') }}"
-                                             alt="image profile" class="avatar-img rounded" />
+                                            alt="image profile" class="avatar-img rounded" />
                                     </div>
                                     <div class="u-text">
                                         <h4>{{ auth()->user()->name ?? 'Admin' }}</h4>
@@ -95,13 +100,13 @@
                             </li>
                             <li>
                                 <div class="dropdown-divider"></div>
-                                <a class="dropdown-item" href="#">Mon Profil</a>
+                                <a class="dropdown-item" href="{{ route('profile.edit') }}">Mon Profil</a>
                                 <div class="dropdown-divider"></div>
                                 <a class="dropdown-item" href="#"
-                                   onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                                    onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
                                     Déconnexion
                                 </a>
-                                <form id="logout-form" action="#" method="POST" class="d-none">
+                                <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
                                     @csrf
                                 </form>
                             </li>
