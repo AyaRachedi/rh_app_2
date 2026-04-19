@@ -19,38 +19,62 @@ Route::middleware(['auth'])->group(function () {
 
     // Dashboard
     Route::get('/dashboard', function () {
-        return view('dashboard');
-    })->name('dashboard');
 
+        // Stats communes
+        $totalApprentis    = \App\Models\Apprenti::count();
+        $apprentisActifs   = \App\Models\Apprenti::where('statut', 'actif')->count();
+        $apprentisInactifs = \App\Models\Apprenti::where('statut', 'inactif')->count();
+        $contratsActifs    = \App\Models\Contrat::where('statut', 'actif')->count();
+
+        // Stats Admin seulement
+        $totalChargesRH = 0;
+        if (auth()->user()->isAdmin()) {
+            $totalChargesRH = \App\Models\User::where('role', 'user')->count();
+        }
+
+        return view('dashboard', compact(
+            'totalApprentis',
+            'apprentisActifs',
+            'apprentisInactifs',
+            'contratsActifs',
+            'totalChargesRH'
+        ));
+    })->middleware(['auth'])->name('dashboard');
     // Profile
     Route::get('/profile', [App\Http\Controllers\ProfileController::class, 'edit'])
-         ->name('profile.edit');
+        ->name('profile.edit');
     Route::patch('/profile', [App\Http\Controllers\ProfileController::class, 'update'])
-         ->name('profile.update');
+        ->name('profile.update');
     Route::delete('/profile', [App\Http\Controllers\ProfileController::class, 'destroy'])
-         ->name('profile.destroy');
+        ->name('profile.destroy');
 
     // ─────────────────────────────────────
     // Apprentis — Admin ET Chargé RH
     // ─────────────────────────────────────
     Route::resource('apprentis', ApprentisController::class);
-    
+
     // ─────────────────────────────────────
     // Contrats — liés à un apprenti
     // ─────────────────────────────────────
-    Route::get('/apprentis/{apprenti}/contrats/create',
-               [ContratsController::class, 'create'])
-         ->name('contrats.create');
+    Route::get(
+        '/apprentis/{apprenti}/contrats/create',
+        [ContratsController::class, 'create']
+    )
+        ->name('contrats.create');
     // → affiche formulaire contrat pour UN apprenti
 
-    Route::post('/apprentis/{apprenti}/contrats',
-                [ContratsController::class, 'store'])
-         ->name('contrats.store');
+    Route::post(
+        '/apprentis/{apprenti}/contrats',
+        [ContratsController::class, 'store']
+    )
+        ->name('contrats.store');
     // → enregistre le contrat lié à l'apprenti
 
-    Route::delete('/contrats/{contrat}',
-                  [ContratsController::class, 'destroy'])
-         ->name('contrats.destroy');
+    Route::delete(
+        '/contrats/{contrat}',
+        [ContratsController::class, 'destroy']
+    )
+        ->name('contrats.destroy');
     // → supprime un contrat
 
     // ─────────────────────────────────────
@@ -58,16 +82,15 @@ Route::middleware(['auth'])->group(function () {
     // ─────────────────────────────────────
     Route::middleware(['admin'])->group(function () {
         Route::get('/users', [UserController::class, 'index'])
-             ->name('users.index');
+            ->name('users.index');
         Route::post('/users', [UserController::class, 'store'])
-             ->name('users.store');
+            ->name('users.store');
         Route::delete('/users/{user}', [UserController::class, 'destroy'])
-             ->name('users.destroy');
+            ->name('users.destroy');
     });
-
 });
 
 // ─────────────────────────────────────────
 // Routes Auth — login, register, logout...
 // ─────────────────────────────────────────
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';
