@@ -31,20 +31,8 @@
                     </a>
                 </li>
 
-<<<<<<< HEAD
-                {{-- Chargés RH — Admin seulement --}}
+                {{-- Administration (Admin seulement) --}}
                 @if(auth()->user()->isAdmin())
-=======
-                @if(auth()->user()->isAdmin())
-                <li class="nav-item {{ request()->is('users*') ? 'active' : '' }}">
-                    <a href="{{ route('users.index') }}">
-                        <i class="fas fa-users-cog"></i>
-                        <p>Chargés RH</p>
-                    </a>
-                </li>
-                @endif
-
->>>>>>> 65986da838a8aaa2b593b9ef19038bc5ee536b44
                 <li class="nav-section">
                     <span class="sidebar-mini-icon">
                         <i class="fa fa-ellipsis-h"></i>
@@ -60,7 +48,7 @@
                 </li>
                 @endif
 
-                {{-- Apprentis --}}
+                {{-- Gestion --}}
                 <li class="nav-section">
                     <span class="sidebar-mini-icon">
                         <i class="fa fa-ellipsis-h"></i>
@@ -74,8 +62,8 @@
                         <p>Apprentis</p>
                     </a>
                 </li>
-                
-                {{-- Profil --}}
+
+                {{-- Compte --}}
                 <li class="nav-section">
                     <span class="sidebar-mini-icon">
                         <i class="fa fa-ellipsis-h"></i>
