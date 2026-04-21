@@ -105,10 +105,10 @@
 
         {{-- Logo --}}
         <div class="register-logo">
-            <img src="{{ asset('assets/img/kaiadmin/logo_light.svg') }}"
-                 height="40" alt="logo"
-                 style="filter: invert(1); margin-bottom: 15px;" />
-            <h2>Créer un compte 🚀</h2>
+            <img src="{{ asset('assets/img/logo-bmt.png') }}"
+                 height="40" alt="logo"/>
+                 <!-- style="filter: invert(1); margin-bottom: 15px;" /> -->
+            <h2>Créer un compte</h2>
             <p>Rejoignez votre espace RH</p>
         </div>
 

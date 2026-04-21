@@ -28,10 +28,10 @@ class ContratsController extends Controller
         $data = $request->all();
         $data['apprenti_id'] = $apprenti->id;
 
-        // Désactive l'ancien contrat actif
-        Contrat::where('apprenti_id', $apprenti->id)
-               ->where('statut', 'actif')
-               ->update(['statut' => 'terminé']);
+        // // Désactive l'ancien contrat actif
+        // Contrat::where('apprenti_id', $apprenti->id)
+        //        ->where('statut', 'actif')
+        //        ->update(['statut' => 'terminé']);
 
         // Upload CV
         if ($request->hasFile('cv')) {

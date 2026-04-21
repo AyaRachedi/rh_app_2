@@ -105,10 +105,10 @@
 
         {{-- Logo --}}
         <div class="forgot-logo">
-            <img src="{{ asset('assets/img/kaiadmin/logo_light.svg') }}"
-                 height="40" alt="logo"
-                 style="filter: invert(1); margin-bottom: 15px;" />
-            <h2>Mot de passe oublié 🔑</h2>
+            <img src="{{ asset('assets/img/logo-bmt.png') }}"
+                 height="40" alt="logo"/>
+                 <!-- style="filter: invert(1); margin-bottom: 15px;" /> -->
+            <h2>Mot de passe oublié</h2>
             <p>Entrez votre email et nous vous enverrons
                un lien pour réinitialiser votre mot de passe.</p>
         </div>

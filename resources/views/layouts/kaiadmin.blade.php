@@ -1,9 +1,16 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@yield('title', 'Mon App RH')</title>
+    <!-- <link
+        rel="icon"
+        href="{{ asset('assets/img/logo-bmt.png') }}"
+        type="image/x-icon" /> -->
+        <link rel="icon" href="{{ asset('assets/img/logo-bmt.png') }}?v=2" type="image/png">
+        <!-- <link rel="icon" href="{{ asset('assets/img/logo-bmt.png') }}" type="image/png" /> -->
 
     <!-- CSS KaiAdmin -->
     <link rel="stylesheet" href="{{ asset('assets/css/fonts.min.css') }}" />
@@ -48,4 +55,5 @@
 
     @stack('scripts')
 </body>
+
 </html>

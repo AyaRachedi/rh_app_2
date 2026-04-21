@@ -2,8 +2,8 @@
     <div class="sidebar-logo">
         <div class="logo-header" data-background-color="dark">
             <a href="{{ url('/') }}" class="logo">
-                <img src="{{ asset('assets/img/kaiadmin/logo_light.svg') }}"
-                    alt="navbar brand" class="navbar-brand" height="20" />
+                <img src="{{ asset('assets/img/bmt.png') }}"
+                    alt="navbar brand" class="navbar-brand" height="100" />
             </a>
             <div class="nav-toggle">
                 <button class="btn btn-toggle toggle-sidebar">

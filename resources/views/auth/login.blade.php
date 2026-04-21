@@ -115,10 +115,11 @@
 
         {{-- Logo --}}
         <div class="login-logo">
-            <img src="{{ asset('assets/img/kaiadmin/logo_light.svg') }}"
-                 height="40" alt="logo"
-                 style="filter: invert(1); margin-bottom: 15px;" />
-            <h2>Bon retour ! 👋</h2>
+            <!-- <img src="{{ asset('assets/img/kaiadmin/logo_light.svg') }}" -->
+            <img src="{{ asset('assets/img/logo-bmt.png') }}" height="40" alt="logo"/>
+                 <!-- height="40" alt="logo"
+                 style="filter: invert(1); margin-bottom: 15px;" /> -->
+            <h2>Bon retour !</h2>
             <p>Connectez-vous à votre espace RH</p>
         </div>
 

@@ -67,15 +67,7 @@
                     </select>
                 </div>
 
-                {{-- Statut --}}
-                <div class="col-md-6 mb-3">
-                    <label class="form-label fw-bold">Statut *</label>
-                    <select name="statut" class="form-control" required>
-                        <option value="actif">Actif</option>
-                        <option value="terminé">Terminé</option>
-                    </select>
-                </div>
-
+                
                 {{-- Date début --}}
                 <div class="col-md-6 mb-3">
                     <label class="form-label fw-bold">Date début *</label>

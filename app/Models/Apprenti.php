@@ -25,9 +25,18 @@ class Apprenti extends Model
     }
 
     // Contrat actif seulement
+    // Contrat actif calculé par dates
     public function contratActif()
     {
+        $today = now()->toDateString();
         return $this->hasOne(Contrat::class)
-                    ->where('statut', 'actif');
+            ->whereDate('date_debut', '<=', $today)
+            ->whereDate('date_fin', '>=', $today);
     }
+
+    // Suivis de l'apprenti
+public function suivis()
+{
+    return $this->hasMany(Suivi::class);
+}
 }

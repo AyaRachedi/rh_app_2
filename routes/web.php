@@ -20,12 +20,37 @@ Route::middleware(['auth'])->group(function () {
 
     // Dashboard
     Route::get('/dashboard', function () {
+        $mois  = now()->month;
+        $annee = now()->year;
+
 
         // Stats communes
         $totalApprentis    = \App\Models\Apprenti::count();
         $apprentisActifs   = \App\Models\Apprenti::where('statut', 'actif')->count();
         $apprentisInactifs = \App\Models\Apprenti::where('statut', 'inactif')->count();
-        $contratsActifs    = \App\Models\Contrat::where('statut', 'actif')->count();
+        // $contratsActifs    = \App\Models\Contrat::where('statut', 'actif')->count();
+        $contratsActifs = \App\Models\Contrat::where('date_debut', '<=', now())
+            ->where(function ($q) {
+                $q->where('date_fin', '>=', now())
+                    ->orWhereNull('date_fin');
+            })->count();
+        $presents  = \App\Models\Suivi::where('mois', $mois)
+            ->where('annee', $annee)
+            ->where('presence', 'present')
+            ->count();
+        $absents   = \App\Models\Suivi::where('mois', $mois)
+            ->where('annee', $annee)
+            ->where('presence', 'absent')
+            ->count();
+        $justifies = \App\Models\Suivi::where('mois', $mois)
+            ->where('annee', $annee)
+            ->where('presence', 'justifie')
+            ->count();
+        $retards   = \App\Models\Suivi::where('mois', $mois)
+            ->where('annee', $annee)
+            ->where('presence', 'retard')
+            ->count();
+
 
         // Stats Admin seulement
         $totalChargesRH = 0;
@@ -38,7 +63,14 @@ Route::middleware(['auth'])->group(function () {
             'apprentisActifs',
             'apprentisInactifs',
             'contratsActifs',
-            'totalChargesRH'
+            'totalChargesRH',
+            'presents',
+            'absents',
+            'justifies',
+            'retards',
+            'totalChargesRH',
+            'mois',
+            'annee'
         ));
     })->middleware(['auth'])->name('dashboard');
     // Profile
@@ -48,6 +80,18 @@ Route::middleware(['auth'])->group(function () {
         ->name('profile.update');
     Route::delete('/profile', [App\Http\Controllers\ProfileController::class, 'destroy'])
         ->name('profile.destroy');
+    // Suivi
+    Route::get(
+        '/apprentis/{apprenti}/suivis',
+        [App\Http\Controllers\SuivisController::class, 'index']
+    )
+        ->name('suivis.index');
+
+    Route::post(
+        '/apprentis/{apprenti}/suivis',
+        [App\Http\Controllers\SuivisController::class, 'store']
+    )
+        ->name('suivis.store');
 
     // ─────────────────────────────────────
     // Apprentis — Admin ET Chargé RH
