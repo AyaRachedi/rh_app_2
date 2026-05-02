@@ -6,10 +6,10 @@
 
 {{-- Messages --}}
 @if(session('success'))
-    <div class="alert alert-success rounded-3">
-        <i class="fas fa-check-circle me-2"></i>
-        {{ session('success') }}
-    </div>
+<div class="alert alert-success rounded-3">
+    <i class="fas fa-check-circle me-2"></i>
+    {{ session('success') }}
+</div>
 @endif
 
 {{-- Header --}}
@@ -25,7 +25,7 @@
     </div>
     <div class="ms-md-auto">
         <a href="{{ route('apprentis.create') }}"
-           class="btn btn-primary btn-round">
+            class="btn btn-primary btn-round">
             <i class="fas fa-plus me-2"></i>
             Ajouter un Apprenti
         </a>
@@ -59,15 +59,15 @@
                             <div class="d-flex align-items-center">
                                 {{-- Photo --}}
                                 @if($apprenti->photo)
-                                    <img src="{{ Storage::url($apprenti->photo) }}"
-                                         class="avatar-img rounded-circle me-3"
-                                         style="width:40px;height:40px;object-fit:cover;" />
+                                <img src="{{ Storage::url($apprenti->photo) }}"
+                                    class="avatar-img rounded-circle me-3"
+                                    style="width:40px;height:40px;object-fit:cover;" />
                                 @else
-                                    <div class="avatar me-3">
-                                        <span class="avatar-title rounded-circle bg-primary">
-                                            {{ strtoupper(substr($apprenti->prenom, 0, 1)) }}
-                                        </span>
-                                    </div>
+                                <div class="avatar me-3">
+                                    <span class="avatar-title rounded-circle bg-primary">
+                                        {{ strtoupper(substr($apprenti->prenom, 0, 1)) }}
+                                    </span>
+                                </div>
                                 @endif
                                 {{-- Nom --}}
                                 <div>
@@ -94,9 +94,9 @@
                         {{-- Statut --}}
                         <td class="text-center">
                             @if($apprenti->statut === 'actif')
-                                <span class="badge badge-success">Actif</span>
+                            <span class="badge badge-success">Actif</span>
                             @else
-                                <span class="badge badge-danger">Inactif</span>
+                            <span class="badge badge-danger">Inactif</span>
                             @endif
                         </td>
 
@@ -104,23 +104,23 @@
                         <td class="text-center">
                             {{-- Voir --}}
                             <a href="{{ route('apprentis.show', $apprenti->id) }}"
-                               class="btn btn-info btn-sm btn-round me-1">
+                                class="btn btn-info btn-sm btn-round me-1">
                                 <i class="fas fa-eye"></i>
                             </a>
                             {{-- Modifier --}}
                             <a href="{{ route('apprentis.edit', $apprenti->id) }}"
-                               class="btn btn-warning btn-sm btn-round me-1">
+                                class="btn btn-warning btn-sm btn-round me-1">
                                 <i class="fas fa-edit"></i>
                             </a>
                             {{-- Supprimer --}}
                             <form action="{{ route('apprentis.destroy', $apprenti->id) }}"
-                                  method="POST"
-                                  style="display:inline"
-                                  onsubmit="return confirm('Supprimer cet apprenti ?')">
+                                method="POST"
+                                style="display:inline"
+                                onsubmit="return confirm('Supprimer cet apprenti ?')">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit"
-                                        class="btn btn-danger btn-sm btn-round">
+                                    class="btn btn-danger btn-sm btn-round">
                                     <i class="fas fa-trash"></i>
                                 </button>
                             </form>
@@ -134,7 +134,7 @@
                             <i class="fas fa-graduation-cap fa-3x text-muted mb-3"></i>
                             <p class="text-muted">Aucun apprenti pour l'instant</p>
                             <a href="{{ route('apprentis.create') }}"
-                               class="btn btn-primary btn-round btn-sm">
+                                class="btn btn-primary btn-round btn-sm">
                                 <i class="fas fa-plus me-2"></i>
                                 Ajouter le premier apprenti
                             </a>
@@ -144,6 +144,7 @@
                 </tbody>
             </table>
         </div>
+        {{ $apprentis->links() }} // ajout de boutton next et previous auto
     </div>
 </div>
 

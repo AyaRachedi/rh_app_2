@@ -11,7 +11,9 @@ class ApprentisController extends Controller
     // Liste
     public function index()
     {
-        $apprentis = Apprenti::latest()->get();
+        // $apprentis = Apprenti::latest()->get();
+     $apprentis = Apprenti::simplePaginate(10);
+
         return view('apprentis.index', compact('apprentis'));
     }
 

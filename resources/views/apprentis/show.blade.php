@@ -17,11 +17,14 @@
     <div>
         <h3 class="fw-bold mb-3">Fiche Apprenti</h3>
     </div>
-    <a href="{{ route('suivis.index', $apprenti->id) }}"
-        class="btn btn-info btn-round">
-        <i class="fas fa-calendar me-2"></i>
-        Suivi mensuel
-    </a>
+    <div>
+        <a href="{{ route('suivis.index', $apprenti->id) }}"
+            class="btn btn-info btn-round">
+            <i class="fas fa-calendar me-2"></i>
+            Suivi mensuel
+        </a>
+
+    </div>
     <div class="ms-md-auto d-flex gap-2">
         <a href="{{ route('apprentis.edit', $apprenti->id) }}"
             class="btn btn-warning btn-round">
