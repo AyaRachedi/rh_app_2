@@ -2,7 +2,9 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+
 
 class Apprenti extends Model
 {
@@ -35,8 +37,9 @@ class Apprenti extends Model
     }
 
     // Suivis de l'apprenti
-public function suivis()
-{
-    return $this->hasMany(Suivi::class);
-}
+    public function suivis()
+    {
+        return $this->hasMany(Suivi::class);
+    }
+    use HasFactory;
 }

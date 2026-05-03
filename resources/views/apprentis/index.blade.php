@@ -144,7 +144,8 @@
                 </tbody>
             </table>
         </div>
-        {{ $apprentis->links() }} // ajout de boutton next et previous auto
+        {{ $apprentis->links() }} 
+        <!-- ajout de boutton next et previous auto -->
     </div>
 </div>
 
