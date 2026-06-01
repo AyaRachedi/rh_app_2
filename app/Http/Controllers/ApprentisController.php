@@ -12,7 +12,40 @@ class ApprentisController extends Controller
     public function index()
     {
         // $apprentis = Apprenti::latest()->get();
-     $apprentis = Apprenti::simplePaginate(10);
+        $apprentis = Apprenti::simplePaginate(10);
+
+        return view('apprentis.index', compact('apprentis'));
+        $query = Apprenti::query();
+
+        // Recherche
+        if ($request->filled('search')) {
+            $search = $request->search;
+            $query->where(function ($q) use ($search) {
+                $q->where('nom', 'like', '%' . $search . '%')
+                    ->orWhere('prenom', 'like', '%' . $search . '%')
+                    ->orWhere('email', 'like', '%' . $search . '%')
+                    ->orWhere('specialite', 'like', '%' . $search . '%');
+            });
+        }
+
+        // Filtre statut
+        if ($request->filled('statut')) {
+            $statut = $request->statut;
+            $today  = now()->toDateString();
+
+            if ($statut === 'actif') {
+                $query->whereHas('contratActif');
+            } elseif ($statut === 'inactif') {
+                $query->doesntHave('contratActif');
+            }
+        }
+
+        // Filtre niveau
+        if ($request->filled('niveau')) {
+            $query->where('niveau', $request->niveau);
+        }
+
+        $apprentis = $query->latest()->paginate(10)->withQueryString();
 
         return view('apprentis.index', compact('apprentis'));
     }
@@ -42,13 +75,13 @@ class ApprentisController extends Controller
         // Upload photo
         if ($request->hasFile('photo')) {
             $data['photo'] = $request->file('photo')
-                             ->store('photos', 'public');
+                ->store('photos', 'public');
         }
 
         Apprenti::create($data);
 
         return redirect()->route('apprentis.index')
-               ->with('success', 'Apprenti ajouté avec succès !');
+            ->with('success', 'Apprenti ajouté avec succès !');
     }
 
     // Détails
@@ -70,7 +103,7 @@ class ApprentisController extends Controller
             'nom'          => 'required',
             'prenom'       => 'required',
             'date_naissance' => 'required|date',
-            'email'        => 'required|email|unique:apprentis,email,'.$apprenti->id,
+            'email'        => 'required|email|unique:apprentis,email,' . $apprenti->id,
             'telephone'    => 'required',
             'specialite'   => 'required',
             'niveau'       => 'required',
@@ -85,13 +118,13 @@ class ApprentisController extends Controller
                 Storage::disk('public')->delete($apprenti->photo);
             }
             $data['photo'] = $request->file('photo')
-                             ->store('photos', 'public');
+                ->store('photos', 'public');
         }
 
         $apprenti->update($data);
 
         return redirect()->route('apprentis.index')
-               ->with('success', 'Apprenti modifié avec succès !');
+            ->with('success', 'Apprenti modifié avec succès !');
     }
 
     // Supprimer
@@ -103,6 +136,6 @@ class ApprentisController extends Controller
         $apprenti->delete();
 
         return redirect()->route('apprentis.index')
-               ->with('success', 'Apprenti supprimé avec succès !');
+            ->with('success', 'Apprenti supprimé avec succès !');
     }
 }

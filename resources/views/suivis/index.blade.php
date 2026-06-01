@@ -287,19 +287,19 @@
                         <select name="presence" class="form-control" required>
                             <option value="present"
                                 {{ $suivi && $suivi->presence == 'present' ? 'selected' : '' }}>
-                                ✅ Présent
+                                Présent
                             </option>
                             <option value="absent"
                                 {{ $suivi && $suivi->presence == 'absent' ? 'selected' : '' }}>
-                                ❌ Absent
+                                Absent
                             </option>
                             <option value="justifie"
                                 {{ $suivi && $suivi->presence == 'justifie' ? 'selected' : '' }}>
-                                ⚠️ Absent Justifié
+                                Absent Justifié
                             </option>
                             <option value="retard"
                                 {{ $suivi && $suivi->presence == 'retard' ? 'selected' : '' }}>
-                                🕐 Retard
+                                Retard
                             </option>
                         </select>
                     </div>

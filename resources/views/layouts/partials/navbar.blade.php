@@ -39,8 +39,11 @@
                     </div>
                 </form>
             </nav>
+
+            {{-- ✅ ul ouvrant ici --}}
             <ul class="navbar-nav topbar-nav ms-md-auto align-items-center">
 
+                {{-- Notifications --}}
                 {{-- Notifications --}}
                 <li class="nav-item topbar-icon dropdown hidden-caret">
                     <a class="nav-link dropdown-toggle" href="#"
@@ -71,13 +74,16 @@
                         </li>
                     </ul>
                 </li>
-
                 {{-- User Profile --}}
                 <li class="nav-item topbar-user dropdown hidden-caret">
-                    <a class="dropdown-toggle profile-pic" data-bs-toggle="dropdown" href="#" aria-expanded="false">
+                    <a class="dropdown-toggle profile-pic"
+                        data-bs-toggle="dropdown"
+                        href="#"
+                        aria-expanded="false">
                         <div class="avatar-sm">
                             <img src="{{ asset('assets/img/profile.jpg') }}"
-                                alt="..." class="avatar-img rounded-circle" />
+                                alt="..."
+                                class="avatar-img rounded-circle" />
                         </div>
                         <span class="profile-username">
                             <span class="op-7">Hi,</span>
@@ -95,23 +101,33 @@
                                 <div class="user-box">
                                     <div class="avatar-lg">
                                         <img src="{{ asset('assets/img/profile.jpg') }}"
-                                            alt="image profile" class="avatar-img rounded" />
+                                            alt="image profile"
+                                            class="avatar-img rounded" />
                                     </div>
                                     <div class="u-text">
                                         <h4>{{ auth()->user()->name ?? 'Admin' }}</h4>
-                                        <p class="text-muted">{{ auth()->user()->email ?? 'admin@example.com' }}</p>
+                                        <p class="text-muted">
+                                            {{ auth()->user()->email ?? 'admin@example.com' }}
+                                        </p>
                                     </div>
                                 </div>
                             </li>
                             <li>
                                 <div class="dropdown-divider"></div>
-                                <a class="dropdown-item" href="{{ route('profile.edit') }}">Mon Profil</a>
+                                <a class="dropdown-item"
+                                    href="{{ route('profile.edit') }}">
+                                    <i class="fas fa-user me-2"></i>Mon Profil
+                                </a>
                                 <div class="dropdown-divider"></div>
                                 <a class="dropdown-item" href="#"
-                                    onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-                                    Déconnexion
+                                    onclick="event.preventDefault();
+                                   document.getElementById('logout-form').submit();">
+                                    <i class="fas fa-sign-out-alt me-2"></i>Déconnexion
                                 </a>
-                                <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+                                <form id="logout-form"
+                                    action="{{ route('logout') }}"
+                                    method="POST"
+                                    class="d-none">
                                     @csrf
                                 </form>
                             </li>
@@ -119,6 +135,7 @@
                     </ul>
                 </li>
 
+                {{-- ✅ ul fermant ici --}}
             </ul>
         </div>
     </nav>

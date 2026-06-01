@@ -25,7 +25,6 @@ class SuivisController extends Controller
                        ->get()
                        ->keyBy('jour');
         // keyBy('jour') → accès facile par numéro de jour
-        // ex: $suivis[5] = suivi du jour 5
 
         // Calcule les totaux
         $totaux = [
